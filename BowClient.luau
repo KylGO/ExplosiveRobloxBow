@@ -43,7 +43,7 @@ local function ShootTray()
 end
 
 local function Shoot(endpos,startpos)
-	script.Parent.ShootEvent:FireServer(endpos,startpos)
+	script.Parent.BombShot:FireServer(endpos,startpos)
 end
 
 mouse.Button1Down:Connect(function()
