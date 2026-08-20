@@ -1,0 +1,25 @@
+local debris = game:GetService("Debris")
+local t = 0.3
+local gravity = Vector3.new(0,-workspace.Gravity,0)
+
+
+game.ReplicatedStorage.BowEvent.OnClientEvent:Connect(function(plr,x0,v0)
+	
+			
+	-- Clonage du model de la flèche
+	local c = game.ReplicatedStorage.Arrow:Clone()
+	-- Place de la flèche dans les fichiers du jeu
+	c.Parent = workspace
+
+	-- Attribution de la vitesse à la flèche
+	c.PrimaryPart.AssemblyLinearVelocity = v0
+
+	-- Attribution de l'orientation à la flèche
+	c:PivotTo(CFrame.new(x0))
+
+
+
+	-- La flèche est ajouté aux débris et donc est supprimé au bout de 2 secondes
+	debris:AddItem(c,2)
+
+end)
