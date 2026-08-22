@@ -2,6 +2,10 @@ local debris = game:GetService("Debris")
 local t = 0.3
 local gravity = Vector3.new(0,-workspace.Gravity,0)
 
+local char
+local humanoid
+local hrp
+local shooterhrp
 
 game.ReplicatedStorage.BowEvent.OnClientEvent:Connect(function(plr,x0,v0)
 	
@@ -16,7 +20,36 @@ game.ReplicatedStorage.BowEvent.OnClientEvent:Connect(function(plr,x0,v0)
 
 	-- Attribution de l'orientation à la flèche
 	c:PivotTo(CFrame.new(x0))
+	
+	c.PrimaryPart.Touched:Connect(function(hit)
 
+		if hit.Parent.Name ~= plr.Name and hit.Name == "HumanoidRootPart" then
+			print("Detected 1")
+			char = hit.Parent
+			humanoid = char:WaitForChild("Humanoid")
+			hrp = char:WaitForChild("HumanoidRootPart")
+			print(humanoid.Name)
+			print(hrp.Name)
+			print("Detected 2")
+			local shooterhrpname = plr.Name
+			print(shooterhrpname)
+			local shootername = game.Players:WaitForChild(plr.Name)
+			print(shootername.Name)
+			local shooterhrp = shootername.Character:WaitForChild("HumanoidRootPart")
+			print(shooterhrp.Parent.Name)
+			print("Detected 3")
+			local direction = (shooterhrp.Position - hrp.Position).Unit
+			print(direction)
+			print("Vla LA DIRECTION")
+			
+			hrp.Velocity = direction * 10 * Vector3.new(0,20,30) * Vector3.new(-1,-1,-1)
+		
+			
+			
+			
+		end
+
+	end)
 
 
 	-- La flèche est ajouté aux débris et donc est supprimé au bout de 2 secondes
