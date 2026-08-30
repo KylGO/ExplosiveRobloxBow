@@ -1,0 +1,23 @@
+local explosion
+
+game.ReplicatedStorage.HitEvent.OnServerEvent:Connect(function(plr,hit,arrowpos)
+	
+	print(plr.Name)
+	print(hit.Name)
+	print(hit.Parent.Name)
+	local ragdoll = require(game:GetService("ServerScriptService").Main.Ragdoll)
+
+	local db = {}
+
+	explosion = Instance.new("Explosion")
+	explosion.DestroyJointRadiusPercent = 1
+	explosion.Parent = workspace
+	explosion.Position = arrowpos
+	explosion.Visible = true
+	explosion.Hit:Connect(function(hit)
+		print(hit.Parent.Name)
+		print("Le nom")
+	end)
+
+	
+end)
