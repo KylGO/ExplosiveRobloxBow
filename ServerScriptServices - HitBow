@@ -1,22 +1,57 @@
 local explosion
 
+local distance
+local humpos
+local direction
+
+local membres = {"LeftLowerArm","RightFoot","Head","LeftHand","LeftFoot","HumanoidRootPart"}
+
 game.ReplicatedStorage.HitEvent.OnServerEvent:Connect(function(plr,hit,arrowpos)
 	
-	print(plr.Name)
-	print(hit.Name)
-	print(hit.Parent.Name)
+	
 	local ragdoll = require(game:GetService("ServerScriptService").Main.Ragdoll)
 
 	local db = {}
 
 	explosion = Instance.new("Explosion")
-	explosion.DestroyJointRadiusPercent = 1
+	explosion.DestroyJointRadiusPercent = 0
 	explosion.Parent = workspace
 	explosion.Position = arrowpos
 	explosion.Visible = true
+	explosion.BlastPressure = 0
+	explosion.BlastRadius = 7
 	explosion.Hit:Connect(function(hit)
-		print(hit.Parent.Name)
-		print("Le nom")
+		if table.find(membres,hit.Name) then
+			
+			if hit.Name == "HumanoidRootPart" then
+				humpos = hit.Position
+				distance = math.sqrt(math.pow((humpos.X - arrowpos.X),2)+math.pow((humpos.Y-arrowpos.Y),2)+math.pow((humpos.Z-arrowpos.Z),2))
+	
+				direction = (humpos - arrowpos).Unit
+				
+				local humchar = hit.Parent
+				hit:SetNetworkOwner(nil)
+				hit.AssemblyLinearVelocity = direction * 30 + Vector3.new(15,0,15)
+				ragdoll.Start(humchar)
+				print(direction)
+				print(hit.AssemblyLinearVelocity)
+				print("vValeurs")
+				task.wait(0.5)
+				ragdoll.Stop(humchar)
+				hit:SetNetworkOwner(hit)
+			
+			elseif hit.Name == "Head" then
+				if hit:FindFirstChild("HairAttachment") then
+					hit:FindFirstChild("HairAttachment"):Destroy()
+				end
+				if hit:FindFirstChild("HatAttachment") then
+					hit:FindFirstChild("HatAttachment"):Destroy()
+				end	
+			else 
+				hit:Destroy()
+			end			
+		end
+
 	end)
 
 	
