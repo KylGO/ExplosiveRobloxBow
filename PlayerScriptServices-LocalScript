@@ -2,16 +2,18 @@ local debris = game:GetService("Debris")
 local t = 0.3
 local gravity = Vector3.new(0,-workspace.Gravity,0)
 
-local hit = false
+local arrowfirsthit = false
 
 local char
 local humanoid
 local hrp
 local shooterhrp
 
+
 game.ReplicatedStorage.BowEvent.OnClientEvent:Connect(function(plr,x0,v0)
 	
-			
+	arrowfirsthit = false	
+	
 	-- Clonage du model de la flèche
 	local c = game.ReplicatedStorage.Arrow:Clone()
 	-- Place de la flèche dans les fichiers du jeu
@@ -41,26 +43,11 @@ game.ReplicatedStorage.BowEvent.OnClientEvent:Connect(function(plr,x0,v0)
 	
 	c.PrimaryPart.Touched:Connect(function(hit)
 
-		if hit.Parent.Name ~= plr.Name then
-			print(hit.Name)
-			print(hit.Parent.Name)
+		if hit.Parent.Name ~= plr.Name and arrowfirsthit == false and hit.Parent.Name ~= c.Name  and hit.Parent.Name ~= "BombBow" then 
+			arrowfirsthit = true
 			game.ReplicatedStorage.HitEvent:FireServer(hit,c.PrimaryPart.Position)
-			local ragdoll = require(game:GetService("ServerScriptService"):WaitForChild("Main").Ragdoll)
 
-			local db = {}
-				local hum = hit.Parent:FindFirstChild("Humanoid")
-				if hum then
-					table.insert(db,hit.Parent)
-					ragdoll.Start(hit.Parent)
-					task.wait(2)
-					table.remove(db,table.find(hit.Parent))
-					ragdoll.Stop(hit.Parent)
-				end
-
-
-			
 		end
-
 	end)
 
 
